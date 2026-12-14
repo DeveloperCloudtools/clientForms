@@ -1,0 +1,40 @@
+
+services:
+  app:
+    build: .
+    container_name: hits-app
+    restart: unless-stopped
+    expose:
+      - "3000"
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: "clientForms"
+      DB_USERNAME: "hits"
+      DB_PASSWORD: "N13dah1ts#2026!"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - hits-network
+
+  db:
+    image: mysql:8.4
+    container_name: hits-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: "N13dah1ts#2026!"
+      MYSQL_DATABASE: "clientForms"
+      MYSQL_USER: "hits"
+      MYSQL_PASSWORD: "N13dah1ts#2026!"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - hits-network
+
+volumes:
+  mysql_data:
+
+networks:
+  hits-network:
+    external: true
