@@ -1,0 +1,122 @@
+
+*{
+    box-sizing: border-box;
+}
+
+
+.modal-container{
+    height: 100vh;
+    width: 100vw;
+    background-color: rgba(0, 0, 0, 0.7);
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.modal-styles{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    padding: 50px;
+    z-index: 1000;
+    border-radius: 20px;
+    min-width: 700px;
+    max-height: 500px;
+}
+
+.modal-header{
+    display: flex;
+    flex-direction: row;
+}
+
+.select-area{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.select-area select{
+    padding: 14px !important;
+}
+
+.end-buttons{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.save-button{
+    margin-top: 0px;
+    background: linear-gradient(135deg,  
+    rgba(85, 246, 31, 0.9) 0%,
+    rgba(0, 217, 0,0.95) 10%,
+    rgb(0, 217, 0) 50%,
+    rgba(0, 217, 0,0.95) 90%,
+    rgba(85, 246, 31,0.9) 100%);
+
+}
+
+.plus-button{
+    margin-top: 0px;
+    width: 48px;
+    background: linear-gradient(135deg,  
+    rgba(50, 118, 255, 0.9) 0%,
+    rgba(50, 85, 255,0.95) 10%,
+    rgb(50, 54, 255) 50%,
+    rgba(50, 85, 255, 0.95) 90%,
+    rgba(50, 118, 255,0.9) 100%);
+}
+
+.close-button{
+    background-color: #f54135;
+    margin-top: 0px;
+    background: linear-gradient(135deg,  
+    rgba(255,66,88,0.9) 0%,
+    rgba(255,12,12,0.95) 10%,
+    rgba(255,12,12,1) 50%,
+    rgba(255,12,12,0.95) 90%,
+    rgba(255,66,88,0.9) 100%);
+
+}
+
+.selected-list{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 10px 0px 10px 0px;
+}
+
+.property-item{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+}
+
+.property-item-label{
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    background-color: rgb(220, 220, 220);
+    padding: 14px;
+    width: 100%;
+}
+
+.property-item-label p{
+    min-width: 0px;
+}
+
+.remove-item-button{
+    width: 48px;
+    margin-top: 0px;
+    justify-content: flex-end;
+    background: linear-gradient(135deg,  
+    rgba(255,66,88,0.9) 0%,
+    rgba(255,55,73,0.95) 10%,
+    rgba(255,12,12,1) 50%,
+    rgba(255,55,73,0.95) 90%,
+    rgba(255,66,88,0.9) 100%);
+}

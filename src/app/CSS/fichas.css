@@ -1,0 +1,54 @@
+
+*{
+    box-sizing: border-box;
+}
+
+body{
+    justify-content: center;
+}
+
+.generalarea{
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 16px;
+    width: 900px;
+    margin: 40px auto;
+    width: 900px;
+    gap: 20px;
+}
+
+.row{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.card{
+    height: 100%;
+    background-color: rgba(220, 220, 220, 0.782);
+    border-radius: 10px;
+}
+
+.card img{
+    object-fit:cover;
+    border-radius: 10px 10px 0px 0px;
+    max-height: 290px;
+    width: 100%;
+}
+
+.card h3{
+    font-size: 24px;
+    line-height: 1.3;
+    font-weight: 400;
+    margin: 20px;
+}
+
+.card p{
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+    margin: 20px;
+}
+
+/* media for 950px and lower*/

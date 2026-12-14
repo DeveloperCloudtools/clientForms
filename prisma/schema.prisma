@@ -1,0 +1,244 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model group {
+  id              Int             @id @default(autoincrement())
+  name            String
+  brand           String?
+  address         String?
+  country         String
+  locality        String?
+  postalCode      String?
+  distance        String?
+  email           String
+  website         String?         @db.VarChar(500)
+  phone           String?
+  totalBedrooms   Int?
+  rating          String?
+  totalOutlets    Int?
+  active          Boolean         @default(true)
+  contacts        Json?
+  obs             String?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime?
+  resperson_name  String?
+  resperson_phone String?
+  resperson_email String?
+  resperson_obs   String?
+  groupProperties groupProperty[]
+}
+
+model company {
+  id                Int               @id @default(autoincrement())
+  name              String
+  abbr              String?
+  nif               String
+  country           String
+  address           String?
+  postalCode        String?
+  locality          String?
+  distance          String?
+  email             String
+  phone             String?
+  website           String?           @db.VarChar(500)
+  contacts          Json?
+  active            Boolean           @default(true)
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime?
+  finance_name      String?
+  finance_phone     String?
+  finance_email     String?
+  finance_obs       String?
+  admin_name        String?
+  admin_phone       String?
+  admin_email       String?
+  admin_obs         String?
+  companyUsers      companyUser[]
+  companyProperties companyProperty[]
+}
+
+model property {
+  id                 Int               @id @default(autoincrement())
+  name               String
+  type               String?
+  rnet               String
+  nif                String?
+  country            String
+  address            String?
+  postalCode         String?
+  locality           String?
+  distance           String?
+  email              String
+  phone              String?
+  website            String?           @db.VarChar(500)
+  totalBedrooms      Int?
+  rating             String?
+  totalOutlets       Int?
+  obs                String?
+  contacts           Json?
+  active             Boolean           @default(true)
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime?
+  hotel_nif          String?
+  license_protel     String?
+  app_setup_protel   Boolean           @default(false)
+  app_pos_layout     Boolean           @default(false)
+  app_sys_controller Boolean           @default(false)
+  app_wellsys        Boolean           @default(false)
+  app_powerbi        Boolean           @default(false)
+  director_name      String?
+  director_phone     String?
+  director_email     String?
+  director_obs       String?
+  dep_res_name       String?
+  dep_res_phone      String?
+  dep_res_email      String?
+  dep_res_obs        String?
+  propertyUsers      propertyUser[]
+  companyProperties  companyProperty[]
+  groupProperties    groupProperty[]
+}
+
+enum connStatus {
+  PENDING
+  DENIED
+  DELETED
+  APPROVED
+}
+
+model companyProperty {
+  id         Int        @id @default(autoincrement())
+  companyID  Int
+  company    company    @relation(fields: [companyID], references: [id])
+  propertyID Int
+  property   property   @relation(fields: [propertyID], references: [id])
+  active     Boolean    @default(false)
+  status     connStatus @default(PENDING)
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime?
+}
+
+model groupProperty {
+  id         Int        @id @default(autoincrement())
+  groupID    Int
+  group      group      @relation(fields: [groupID], references: [id])
+  propertyID Int
+  property   property   @relation(fields: [propertyID], references: [id])
+  active     Boolean    @default(false)
+  status     connStatus @default(PENDING)
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime?
+}
+
+model user {
+  id               Int            @id @default(autoincrement())
+  name             String
+  email            String
+  phone            String
+  hotelName        String
+  jobTitle         String
+  company          String
+  opSystem         String
+  antivirus        String?
+  antivirusVersion String?
+  active           Boolean        @default(false)
+  createdByID      Int            @default(1) //better name would be approved by
+  createdBy        userBO?        @relation(fields: [createdByID], references: [id])
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime?
+  statusID         Int            @default(1) // 1 would be "pendente" in my mind but idk
+  status           status         @relation(fields: [statusID], references: [id])
+  propertyUsers    propertyUser[]
+  companyUsers     companyUser[]
+  userApps         userApp[]
+}
+
+model status {
+  id         Int    @id @default(autoincrement())
+  statusName String
+  users      user[]
+}
+
+model app {
+  id        Int       @id @default(autoincrement())
+  name      String
+  slug      String
+  order     Int?
+  active    Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime?
+  userApps  userApp[]
+}
+
+model userApp {
+  id          Int        @id @default(autoincrement())
+  active      Boolean    @default(false)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime?
+  userID      Int
+  user        user       @relation(fields: [userID], references: [id])
+  appID       Int
+  app         app        @relation(fields: [appID], references: [id])
+  status      connStatus @default(PENDING)
+  createdByID Int?
+  createdBy   userBO?    @relation(name: "createdBy", fields: [createdByID], references: [id])
+  updatedByID Int?
+  updatedBy   userBO?    @relation(name: "updatedBy", fields: [updatedByID], references: [id])
+}
+
+model roles {
+  id       Int    @id @default(autoincrement())
+  roleName String
+}
+
+model userBO {
+  id              Int       @id @default(autoincrement())
+  name            String
+  email           String
+  password        String
+  active          Boolean   @default(false)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime?
+  createdByID     Int?
+  createdBy       userBO?   @relation(name: "userCreatedBy", fields: [createdByID], references: [id])
+  userBOsCreated  userBO[]  @relation(name: "userCreatedBy")
+  updatedByID     Int?
+  updatedBy       userBO?   @relation(name: "userUpdatedBy", fields: [updatedByID], references: [id])
+  userBOsUpdated  userBO[]  @relation(name: "userUpdatedBy")
+  userAppsCreated userApp[] @relation(name: "createdBy")
+  userAppsUpdated userApp[] @relation(name: "updatedBy")
+  users           user[]
+}
+
+model propertyUser {
+  id         Int        @id @default(autoincrement())
+  propertyID Int
+  property   property   @relation(fields: [propertyID], references: [id])
+  userID     Int
+  user       user       @relation(fields: [userID], references: [id])
+  active     Boolean    @default(false)
+  status     connStatus @default(PENDING)
+}
+
+model companyUser {
+  id        Int        @id @default(autoincrement())
+  companyID Int
+  company   company    @relation(fields: [companyID], references: [id])
+  userID    Int
+  user      user       @relation(fields: [userID], references: [id])
+  active    Boolean    @default(false)
+  status    connStatus @default(PENDING)
+}
+
+model counter {
+  id    Int    @id @default(autoincrement())
+  name  String
+  count Int
+}

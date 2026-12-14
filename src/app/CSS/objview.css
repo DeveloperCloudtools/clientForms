@@ -1,0 +1,68 @@
+*{
+    box-sizing: border-box;
+}
+
+.backoffice-main{
+    background-color: #eaecf1;
+    min-height: 100dvh;
+}
+
+.main {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-top: 25px;
+}
+
+.page-title{
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    align-items: center;
+}
+
+.page-title button{
+    border: 1 solid;
+    padding: 5 20;
+}
+
+.page-title div{
+    padding: 5 20;
+}
+
+.tables {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.backoffice-main table{
+    width: 100%;
+    border: 1px solid #c3c4c7;
+    background: #fff;
+}
+
+.tables table tbody tr:nth-child(2n+1){
+    background-color: #ebebeb;
+}
+
+td {
+    width: 50%;
+    font-size: 13px;
+    line-height: 1.5em;
+    vertical-align: top;
+    padding: 8px 10px;
+    word-wrap: break-word;
+}
+
+.other-details{
+    width: 33%;
+}
+
+strong{
+    font-weight: 600;
+}
+
+.table-title{
+    font-size: 17px;
+}

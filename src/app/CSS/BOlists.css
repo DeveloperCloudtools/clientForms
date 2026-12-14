@@ -1,0 +1,105 @@
+*{
+    box-sizing: border-box;
+}
+
+.backoffice-main{
+    background-color: #eaecf1;
+    min-height: 100dvh;
+}
+
+.main{
+    margin: 25px 10% 0 10%;
+}
+
+.page-title{
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+}
+
+.page-title button{
+    border: 1 solid;
+    padding: 5 20;
+}
+
+.page-title div{
+    padding: 5 20;
+}
+
+.table-container{
+    width: 100%;
+}
+
+.table-container table{
+    width: 100%;
+    border: 1px solid #c3c4c7;
+    background: #fff;
+}
+
+.table-container table thead th{
+    font-size: 14px;
+    line-height: 1.4em;
+    border-bottom: 1px solid #c3c4c7;
+    font-weight: 100;
+    text-align: left;
+    padding: 8px 10px;
+}
+
+.table-container tbody tr:nth-child(2n+1){
+    background-color: #f6f7f7;
+}
+
+.table-container tbody td{
+    font-size: 13px;
+    line-height: 1.5em;
+    color: #50575e;
+    padding: 8px 10px;
+}
+
+.search-inputs{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-bottom: 15px;
+}
+
+
+
+.select-field{
+    font-size: 14px;
+    line-height: 2.71428571;
+    color: #1e1e1e;
+    border-color: #949494;
+    box-shadow: none;
+    border-radius: 2px;
+    padding: 0 24px 0 12px;
+    min-height: 40px;
+    max-width: 25rem;
+    background-size: auto;
+    background-size: 16px 16px;
+    cursor: pointer;
+    border: 1px solid #949494;
+    margin: 0 1px;
+    background: #fff;
+}
+
+.input-field{
+    width: 500px;
+    padding: 0 12px;
+    min-height: 40px;
+    box-shadow: 0 0 0 transparent;
+    border-radius: 2px;
+    border: 1px solid #949494;
+    background-color: #fff;
+    color: #1e1e1e;
+    font-size: 14px;
+    margin: 0 1px;
+}
+
+
+.actions-data{
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+}
